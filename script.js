@@ -17,12 +17,30 @@ addTaskButton.addEventListener('click', () => {
   }
   tasks.push(newTask)
   saveTasks();
+  renderTask(newTask)
   toDoInput.value = ""
   console.log(tasks)
 })
 
 function renderTask (task) {
-    console.log(task);
+    const li = document.createElement('li')
+    li.setAttribute('data-id', task.id)
+    li.innerHTML = `<span> ${task.text} </span>
+    <button>delete </button>`
+    li.addEventListener('click', (e) => {
+      if (e.target.tagName === "BUTTON") return
+      li.completed = !li.completed
+    li.classList.toggle('completed')
+    saveTasks()
+    })
+    li.querySelector('button').addEventListener('click', (e) => {
+      e.stopPropagation() //stop toggle from firing
+      tasks = tasks.filter((t) => t.id !== task.id)
+      li.remove()
+      saveTasks()
+    })
+    
+    toDoList.appendChild(li)
 }
 
 function saveTasks () {
